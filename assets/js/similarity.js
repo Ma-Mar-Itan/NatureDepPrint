@@ -1,0 +1,3 @@
+export function cosineSimilarity(a,b){let dot=0,aa=0,bb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];aa+=a[i]*a[i];bb+=b[i]*b[i]}return aa&&bb?dot/Math.sqrt(aa*bb):0}
+export function euclideanDistance(a,b){return Math.sqrt(a.reduce((sum,v,i)=>sum+(v-b[i])**2,0))}
+export function mostSimilar(matrix,width,rowIndex,count=5){const target=matrix.slice(rowIndex*width,(rowIndex+1)*width);const result=[];for(let i=0;i<matrix.length/width;i++){if(i===rowIndex)continue;const values=matrix.slice(i*width,(i+1)*width);result.push({row:i,similarity:cosineSimilarity(target,values)})}return result.sort((a,b)=>b.similarity-a.similarity).slice(0,count)}

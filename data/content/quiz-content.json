@@ -1,0 +1,7 @@
+{
+  "questions":[
+    {"question":"A service score of 4.25 means…","choices":["a revenue-weighted dependence between mapped activity ratings","a 4.25% loss forecast","a 4.25% disruption probability"],"answer":0},
+    {"question":"Dependence is the same as impact.","choices":["True","False"],"answer":1},
+    {"question":"Cultural services enter NatureDepOverall.","choices":["Yes","No"],"answer":1}
+  ]
+}

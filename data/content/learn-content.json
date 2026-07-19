@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "hero": {
+    "eyebrow": "Firm-level nature dependence",
+    "headline": "Every company has a nature fingerprint.",
+    "summary": "Explore how economic activities depend on ecosystem services, how the research converts those dependencies into firm-level scores, and what those scores can—and cannot—tell us."
+  },
+  "lessons": [
+    {"id":"foundations","number":"01","label":"Foundations","title":"Nature is the system. Ecosystem services are what activity uses."},
+    {"id":"categories","number":"02","label":"Categories","title":"Twenty-five services. Three broad categories."},
+    {"id":"concepts","number":"03","label":"Concepts","title":"Dependence is not impact. Exposure is not an event."},
+    {"id":"construction","number":"04","label":"Construction","title":"Activities become a fingerprint through revenue weighting."},
+    {"id":"scale","number":"05","label":"Scale","title":"The original scale skips 1. Firm averages do not."},
+    {"id":"aggregates","number":"06","label":"Aggregates","title":"One average cannot describe the whole shape."},
+    {"id":"limits","number":"07","label":"Limits","title":"Read the fingerprint carefully."}
+  ]
+}

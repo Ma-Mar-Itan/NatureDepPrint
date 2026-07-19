@@ -1,0 +1,5 @@
+.pytest_cache/
+__pycache__/
+*.pyc
+natureprint-server.log
+natureprint-server.err

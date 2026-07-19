@@ -1,0 +1,8 @@
+:root {
+  --page:#d8dcd5; --surface:#f1f2ef; --ink:#0a0d0a; --muted:#5b605a;
+  --line:rgba(10,13,10,.22); --lime:#dfff55; --lime-soft:#ecff9b;
+  --lime-glass:rgba(220,255,100,.28); --white-glass:rgba(255,255,255,.7);
+  --dark:#071008; --radius:30px; --small-radius:17px;
+  --shadow:0 18px 50px rgba(7,16,8,.07); --content:1380px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.45} button,input,select{font:inherit;color:inherit} button,a{touch-action:manipulation} a{color:inherit} :focus-visible{outline:3px solid var(--ink);outline-offset:3px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

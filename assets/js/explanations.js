@@ -1,0 +1,2 @@
+export function scaleLabel(value){if(value===0)return'Not relevant';if(value<2)return'Weighted intermediate (no original rating of 1)';if(value<3)return'Very Low / weighted intermediate';if(value<4)return'Low / weighted intermediate';if(value<5)return'Medium / weighted intermediate';if(value<6)return'High / weighted intermediate';return'Very High'}
+export const unsupportedConclusions=['future loss','disruption probability','ecosystem condition','resilience score','location-specific risk'];

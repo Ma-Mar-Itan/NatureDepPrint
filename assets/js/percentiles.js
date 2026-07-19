@@ -1,0 +1,3 @@
+export function tiePercentile(values,x,epsilon=1e-6){if(!values.length)return null;let below=0,equal=0;for(const value of values){if(Math.abs(value-x)<=epsilon)equal++;else if(value<x)below++}return 100*(below+.5*equal)/values.length}
+export function quantile(values,q){if(!values.length)return null;const s=[...values].sort((a,b)=>a-b);const p=(s.length-1)*q;const lo=Math.floor(p),hi=Math.ceil(p);return s[lo]+(s[hi]-s[lo])*(p-lo)}
+export function closestRecord(records,target,getValue=x=>x){return records.reduce((best,item)=>Math.abs(getValue(item)-target)<Math.abs(getValue(best)-target)?item:best)}

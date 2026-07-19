@@ -1,0 +1,14 @@
+{
+  "paperTitle":"Firm-Level Nature Dependence",
+  "lessons":[
+    {"title":"Research question","page":7,"text":"The paper develops firm-level measures of reliance on ecosystem services and studies how that exposure relates to financial-market outcomes."},
+    {"title":"Dataset and sample","page":8,"text":"The authors construct annual scores for 31,772 listed firms from 117 countries over 2010–2023 by linking segment revenue and economic activities to ENCORE."},
+    {"title":"Score construction","page":10,"text":"Each service score is a revenue-weighted average of activity-level dependence ratings across a firm's business segments."},
+    {"title":"NatureDepOverall","page":11,"text":"The mean covers the 21 primary firm-level service scores at or above 1, excluding cultural services."},
+    {"title":"NatureDepHigh","page":11,"text":"This supplied field counts primary firm-level service scores at or above 4 after revenue weighting."},
+    {"title":"Patterns","page":12,"text":"Water-cycle, flood, and storm services are prominent in sample-level high-dependence patterns; four interpretable factors summarize correlated profiles."},
+    {"title":"Empirical findings","page":4,"text":"At the full-sample level, the paper links nature dependence with downside-risk measures and corporate biodiversity discussion. These are not firm-specific forecasts."},
+    {"title":"Limitations","page":8,"text":"Global dependence mappings do not capture local ecosystem condition, deterioration probability, asset location, timing, severity, regulation, or adaptation in a realized event."},
+    {"title":"What NaturePrint adds","page":null,"text":"NaturePrint makes the supplied firm-year profiles, formulas, comparisons, and user-defined overlaps explorable without adding forecasts or external enrichment."}
+  ]
+}
