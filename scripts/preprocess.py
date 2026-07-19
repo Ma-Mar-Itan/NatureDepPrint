@@ -16,8 +16,12 @@ import pandas as pd
 from config import (
     AGGREGATE_FIELDS, ALL_SERVICE_FIELDS, CULTURAL_FIELDS, DISPLAY_NAMES,
     EXPECTED_COLUMNS, IDENTIFIER_FIELDS, PAPER, PRESETS, PRIMARY_FIELDS,
-    ROOT, SCHEMA_VERSION, SITE_DATA, WORKBOOK,
+    ROOT, SCHEMA_VERSION, SITE_DATA, WORKBOOK, SOURCE_CSV, COMPANY_NAME_COLUMN,
 )
+
+CSV_COLUMN_MAP = {
+    "other_provisioning_services":"SOther_Provisioning_Services","biomass_provisioning":"SBiomass_Provisioning","solid_waste_remediation":"SSolid_Waste_Remediation","soil_and_sediment_retention":"SSoil_and_Sediment_Retention","water_purification":"SWater_Purification","soil_quality_regulation":"SSoil_Quality_Regulation","dilution":"SDilution","biological_control":"SBiological_Control","air_filtration":"SAir_Filtration","flood_control":"SFlood_Control","genetic_material":"SGenetic_Material","global_climate_regulation":"SGlobal_Climate_Regulation","water_supply":"SWater_Supply","population_habitat_maintenance":"SPop_Habitat_Maintenance","noise_attenuation":"SNoise_Attenuation","mediation_sensory_impact":"SMediation_Sensory_Impact","local_climate_regulation":"SLocal_Climate_Regulation","pollination":"SPollination","storm_mitigation":"SStorm_Mitigation","water_flow_regulation":"SWater_Flow_Regulation","rainfall_pattern_regulation":"SRain_Fall_Pattern_Regulation","recreation":"SRecreation","visual_amenity":"SVisual_Amenity","education_science_research":"SEduc_Science_Research","spirituality_art_symbolic":"SSpritiuality_Art_Symbolic","nature_dependency_high":"NatureDepHigh","nature_dependency_overall":"NatureDepOverall"
+}
 
 
 def clean_identifier(value):
@@ -60,7 +64,8 @@ def _json(path: Path, value) -> None:
 
 
 def _metadata_rows(frame: pd.DataFrame) -> list[dict]:
-    return frame[["ric", "gvkey", "year", "isin", "NatureDepHigh", "NatureDepOverall"]].where(pd.notna(frame), None).to_dict("records")
+    cols=["ric", "gvkey", "year", "isin", "NatureDepHigh", "NatureDepOverall", "companyName"]
+    return frame[cols].where(pd.notna(frame), None).to_dict("records")
 
 
 def write_matrix(prefix: str, frame: pd.DataFrame, out_dir: Path) -> None:
@@ -165,7 +170,7 @@ def generate(df: pd.DataFrame) -> dict:
     latest = df.sort_values(["ric", "year"]).groupby("ric", sort=True).tail(1).sort_values("ric").reset_index(drop=True)
     summary = {
         "schemaVersion": SCHEMA_VERSION, "generatedAt": generation_time,
-        "sourceWorkbook": WORKBOOK.name, "sourcePaper": PAPER.name,
+        "sourceWorkbook": SOURCE_CSV.name, "sourcePaper": PAPER.name,
         "recordCount": len(df), "uniqueRicCount": int(df.ric.nunique()),
         "uniqueGvkeyCount": int(df.gvkey.nunique()), "yearMin": min(years),
         "yearMax": max(years), "years": years, "primaryServiceCount": 21,
@@ -176,8 +181,17 @@ def generate(df: pd.DataFrame) -> dict:
 
     index_records = []
     for row in latest.itertuples(index=False):
-        index_records.append({"ric": row.ric, "gvkey": row.gvkey, "year": int(row.year), "isin": None if pd.isna(row.isin) else row.isin, "bucket": f"{zlib.crc32(row.ric.encode()) % 128:03d}"})
+        index_records.append({"ric": row.ric, "gvkey": row.gvkey, "year": int(row.year), "isin": None if pd.isna(row.isin) else row.isin, "companyName": None if pd.isna(row.companyName) else row.companyName, "bucket": f"{zlib.crc32(row.ric.encode()) % 128:03d}"})
     _json(SITE_DATA / "identifier-index.json", {"records": index_records})
+    company_records=[]
+    for ric, group in df.sort_values(["ric","year"]).groupby("ric",sort=True):
+        latest_named=group[group.companyName.notna()].tail(1)
+        name=(latest_named.iloc[0].companyName if len(latest_named) else ric)
+        latest_isin=group[group["isin"].notna()].tail(1)
+        company_records.append({"ric":ric,"gvkey":str(group.iloc[-1].gvkey),"isin":None if len(latest_isin)==0 else str(latest_isin.iloc[0].isin),"companyName":name,"years":[int(y) for y in group.year.tolist()]})
+    name_counts=pd.Series([r["companyName"] for r in company_records]).value_counts()
+    for r in company_records: r["label"]=f"{r['companyName']} — {r['ric']}" if name_counts[r["companyName"]]>1 else r["companyName"]
+    _json(SITE_DATA / "company-index.json", {"companyNameColumn":COMPANY_NAME_COLUMN,"records":sorted(company_records,key=lambda r:(r["companyName"].casefold(),r["ric"]))})
 
     # Educational default: latest year, at least five active primary dimensions,
     # represented across three visual teaching families, closest to the median
@@ -196,7 +210,7 @@ def generate(df: pd.DataFrame) -> dict:
     default = eligible.sort_values(["_median_distance", "ric"], kind="stable").iloc[0]
     _json(SITE_DATA / "defaults.json", {
         "profile": {"ric": default.ric, "gvkey": default.gvkey, "year": int(default.year),
-                    "isin": default["isin"] if pd.notna(default["isin"]) else None,
+                    "isin": default["isin"] if pd.notna(default["isin"]) else None, "companyName": default.companyName,
                     "NatureDepHigh": float(default.NatureDepHigh), "NatureDepOverall": float(default.NatureDepOverall),
                     "scores": {f: float(default[f]) for f in ALL_SERVICE_FIELDS}},
         "scenarioPreset": "hydrological", "scenarioIntensity": 0.5,
@@ -226,7 +240,7 @@ def generate(df: pd.DataFrame) -> dict:
         for row in frame.itertuples(index=False):
             records.append({"ric": row.ric, "gvkey": row.gvkey, "year": int(row.year),
                             "overall": float(row.NatureDepOverall), "high": float(row.NatureDepHigh),
-                            "scores": [float(getattr(row, f)) for f in ALL_SERVICE_FIELDS]})
+                            "companyName": None if pd.isna(row.companyName) else row.companyName, "scores": [float(getattr(row, f)) for f in ALL_SERVICE_FIELDS]})
         _json(histories / f"bucket-{bucket:03d}.json", {"records": records})
 
     _json(SITE_DATA / "challenges.json", {"challenges": build_challenges(latest)})
@@ -235,15 +249,20 @@ def generate(df: pd.DataFrame) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--workbook", type=Path, default=WORKBOOK)
+    parser.add_argument("--workbook", type=Path, default=SOURCE_CSV)
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args()
     if not args.workbook.exists():
         raise FileNotFoundError(args.workbook)
-    excel = pd.ExcelFile(args.workbook)
-    if "Data" not in excel.sheet_names:
-        raise ValueError("Required sheet 'Data' does not exist")
-    frame = validate_dataframe(pd.read_excel(args.workbook, sheet_name="Data"))
+    if args.workbook.suffix.lower()=='.csv':
+        raw=pd.read_csv(args.workbook,low_memory=False)
+        if COMPANY_NAME_COLUMN not in raw.columns: raise ValueError(f"Required detected name field missing: {COMPANY_NAME_COLUMN}")
+        names=raw[COMPANY_NAME_COLUMN].map(lambda x: None if pd.isna(x) else str(x).strip() or None)
+        frame=validate_dataframe(raw.rename(columns=CSV_COLUMN_MAP)[EXPECTED_COLUMNS]);frame["companyName"]=names
+    else:
+        excel = pd.ExcelFile(args.workbook)
+        if "Data" not in excel.sheet_names: raise ValueError("Required sheet 'Data' does not exist")
+        frame=validate_dataframe(pd.read_excel(args.workbook,sheet_name="Data"));frame["companyName"]=None
     if args.validate_only:
         print(f"Validated {len(frame):,} records")
         return

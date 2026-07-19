@@ -4,7 +4,7 @@ import {initRouter} from './router.js';
 import {state} from './state.js';
 import {focusPage,announce} from './accessibility.js';
 import {resizeCharts} from './charts.js';
-import {renderLearn,bindLearn} from './pages/learn.js?v=learn-redesign';
+import {renderLearn,bindLearn} from './pages/learn.js?v=company-picker';
 import {renderExplore,bindExplore} from './pages/explore.js';
 import {renderScenarios,bindScenarios} from './pages/scenarios.js';
 import {renderChallenge,bindChallenge} from './pages/challenge.js';

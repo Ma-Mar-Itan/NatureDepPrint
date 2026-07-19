@@ -17,7 +17,8 @@ Push the generated repository to `main`, then in repository Settings → Pages c
 
 ## Sources
 
-- `data/raw/Nature Dependence Metrics_Cleaned.xlsx`
+- `Nature_Dependence_Main.csv` (current source, including supplied `company_name` values)
+- `data/raw/Nature Dependence Metrics_Cleaned.xlsx` (original public workbook)
 - `references/Firm-Level Nature Dependence.pdf`
 
 The browser loads prepared JSON and Float32 files from `data/site/`; it never parses the workbook or paper.

@@ -7,9 +7,9 @@ import {primaryFamilies, renderLearn, scoreFromRevenue} from '../../assets/js/pa
 const defaults=JSON.parse(await readFile(new URL('../../data/site/defaults.json',import.meta.url),'utf8'));
 const summary=JSON.parse(await readFile(new URL('../../data/site/dataset-summary.json',import.meta.url),'utf8'));
 
-test('Learn route hero renders the generated anonymous default profile',()=>{
+test('Learn route hero renders the generated default company profile',()=>{
   const html=renderLearn({profile:defaults.profile,data:{summary}});
-  assert.match(html,new RegExp(`RIC ${defaults.profile.ric.replace('.', '\\.')}`));
+  assert.match(html,new RegExp(defaults.profile.ric.replace('.', '\\.')));
   assert.equal((html.match(/data-dna=/g)||[]).length,21);
   assert.equal((html.match(/accessible-fingerprint/g)||[]).length,1);
 });
@@ -20,6 +20,12 @@ test('Nature DNA preserves the canonical 21-service order and meaningful familie
 });
 test('Nature DNA values use the fixed 0-6 scale',()=>{
   assert.ok(PRIMARY_FIELDS.every(field=>defaults.profile.scores[field]>=0&&defaults.profile.scores[field]<=6));
+});
+test('zero scores retain selectable baseline slots without becoming positive bars',()=>{
+  const html=renderLearn({profile:defaults.profile,data:{summary}});
+  assert.match(html,/class="dna-bar-slot"/);
+  assert.match(html,/--bar-height:0%/);
+  assert.doesNotMatch(html,/Math\.max\(3/);
 });
 test('revenue weighting demonstration is deterministic',()=>{
   assert.equal(scoreFromRevenue(30),3.2);

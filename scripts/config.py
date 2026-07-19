@@ -4,9 +4,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKBOOK = ROOT / "data/raw/Nature Dependence Metrics_Cleaned.xlsx"
+SOURCE_CSV = ROOT / "Nature_Dependence_Main.csv"
 PAPER = ROOT / "references/Firm-Level Nature Dependence.pdf"
 SITE_DATA = ROOT / "data/site"
 SCHEMA_VERSION = "1.0.0"
+# Inspected against the current public workbook: no company-name field is present.
+# Keep this centralized so preprocessing can adopt the field when the updated
+# workbook containing names is supplied.
+COMPANY_NAME_COLUMN = "company_name"
 
 PRIMARY_FIELDS = [
     "SOther_Provisioning_Services", "SBiomass_Provisioning",
