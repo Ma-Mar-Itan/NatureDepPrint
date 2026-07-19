@@ -5,7 +5,7 @@ import {state} from './state.js';
 import {focusPage,announce} from './accessibility.js';
 import {resizeCharts} from './charts.js';
 import {renderLearn,bindLearn} from './pages/learn.js?v=state-integrity-1';
-import {renderExplore,bindExplore} from './pages/explore.js?v=state-integrity-1';
+import {renderExplore,bindExplore} from './pages/explore.js?v=similar-fingerprints-4';
 import {renderScenarios,bindScenarios} from './pages/scenarios.js?v=state-integrity-1';
 import {renderChallenge,bindChallenge} from './pages/challenge.js';
 import {renderBuilder,bindBuilder} from './pages/builder.js?v=state-integrity-1';
