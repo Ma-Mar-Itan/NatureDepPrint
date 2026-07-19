@@ -59,6 +59,6 @@ test('Learn sections render in required order with exact score anchors',()=>{
   assert.deepEqual(SCORE_SCALE.map(x=>x.score),[0,2,3,4,5,6]);
   assert.doesNotMatch(html,/data-score-anchor="1"/);
   assert.match(html,/\(0\.70 × 6\) \+ \(0\.30 × 2\) = 4\.80/);
-  assert.match(html,/Dimensions scoring 4 or above/);
+  assert.match(html,/Services scoring 4\.0 or higher/);
   assert.match(html,/threshold is applied after activity and segment values/);
 });

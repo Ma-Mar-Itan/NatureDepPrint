@@ -16,4 +16,4 @@ export const PRESETS = {
   cultural:{name:'Cultural Extension',fields:CULTURAL_FIELDS}
 };
 export const ROUTES = [{id:'learn',label:'Learn'},{id:'explore',label:'Explore'},{id:'scenarios',label:'Scenario Lab'},{id:'challenge',label:'Challenge'},{id:'builder',label:'Build Yours'},{id:'research',label:'Research'},{id:'dataset',label:'Dataset'}];
-export const DISCLAIMER='NaturePrint visualizes recorded dependence and illustrative scenario overlap. It does not estimate the probability, location, timing, or financial consequences of ecosystem disruption.';
+export const DISCLAIMER='NatureDepPrint visualizes recorded dependence and illustrative scenario overlap. It does not estimate the probability, location, timing, or financial consequences of ecosystem disruption.';

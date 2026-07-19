@@ -1,0 +1,2 @@
+#learn-title{font-size:clamp(42px,5vw,68px)}#company-search-status{grid-column:2/-1;margin:0;font-size:12px}#company-search-status:not(:empty){padding:8px 10px;border:1px solid #9d3c2b;border-radius:10px;background:#fff0eb}
+@media(max-width:700px){#company-search-status{grid-column:1/-1}}
