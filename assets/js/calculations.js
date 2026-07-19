@@ -2,7 +2,7 @@ import {PRIMARY_FIELDS,CULTURAL_FIELDS} from './config.js';
 
 export function educationalOverall(scores){const values=scores.filter(v=>Number.isFinite(v)&&v>=1);return values.length?values.reduce((a,b)=>a+b,0)/values.length:null}
 export function educationalHigh(scores){return scores.filter(v=>Number.isFinite(v)&&v>=4).length}
-export function rankServices(scores,fields=PRIMARY_FIELDS){return fields.map((field,i)=>({field,score:Number(scores[i]??0)})).sort((a,b)=>b.score-a.score||a.field.localeCompare(b.field))}
+export function rankServices(scores,fields=PRIMARY_FIELDS){return fields.map((field,i)=>({field,score:Number(scores[i]??0),sourceOrder:i})).sort((a,b)=>b.score-a.score||a.sourceOrder-b.sourceOrder)}
 export function topThreeShare(scores){const valid=scores.map(Number).filter(Number.isFinite);const total=valid.reduce((a,b)=>a+b,0);if(!total)return 0;return 100*valid.sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0)/total}
 
 export function calculateScenario(profile,selected,weights={},intensity=.5){
