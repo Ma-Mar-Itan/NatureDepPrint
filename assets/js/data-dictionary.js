@@ -27,7 +27,8 @@ const entries = [
 ];
 
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const card=([name,field,category,definition,includes])=>`<details class="dictionary-entry" data-dictionary-entry data-search="${esc(`${name} ${field} ${category} ${definition} ${(includes||[]).join(' ')}`.toLowerCase())}"><summary><span><strong>${esc(name)}</strong><code>${esc(field)}</code></span><small>${esc(category)}</small></summary><div><p>${esc(definition)}</p>${includes?.length?`<h4>Includes</h4><ul>${includes.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}</div></details>`;
+const readableField=field=>field.replace(/^S(?=[A-Z])/,'').replaceAll('_',' ').replace(/\s+/g,' ').trim();
+const card=([name,field,category,definition,includes])=>`<details class="dictionary-entry" data-dictionary-entry data-search="${esc(`${name} ${field} ${readableField(field)} ${category} ${definition} ${(includes||[]).join(' ')}`.toLowerCase())}"><summary><span><strong>${esc(name)}</strong><code>${esc(readableField(field))}</code></span><small>${esc(category)}</small></summary><div><p>${esc(definition)}</p>${includes?.length?`<h4>Includes</h4><ul>${includes.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}</div></details>`;
 
 export function dictionaryDialog(){
   const groups=[

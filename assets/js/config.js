@@ -15,5 +15,5 @@ export const PRESETS = {
   'paper-water':{name:'Paper finding: main water-related drivers in the downside-risk tests',fields:['SWater_Purification','SFlood_Control','SStorm_Mitigation','SWater_Flow_Regulation']},
   cultural:{name:'Cultural Extension',fields:CULTURAL_FIELDS}
 };
-export const ROUTES = [{id:'learn',label:'Learn'},{id:'explore',label:'Explore'},{id:'scenarios',label:'Disaster Scenario'},{id:'challenge',label:'Challenge'},{id:'builder',label:'Build Yours'},{id:'research',label:'Research'},{id:'dataset',label:'Service glossary'}];
+export const ROUTES = [{id:'learn',label:'Learn'},{id:'explore',label:'Explore'},{id:'scenarios',label:'Disaster Scenario'},{id:'challenge',label:'Challenge'},{id:'builder',label:'Build Yours'},{id:'research',label:'Research'},{id:'glossary',label:'Service glossary'}];
 export const DISCLAIMER='NatureDepPrint visualizes recorded dependence and illustrative scenario overlap. It does not estimate the probability, location, timing, or financial consequences of ecosystem disruption.';

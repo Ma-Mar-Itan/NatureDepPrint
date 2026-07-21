@@ -1,4 +1,4 @@
-import {ROUTES} from './config.js?v=glossary-nav-1';
+import {ROUTES} from './config.js?v=glossary-route-1';
 import {loadInitial} from './data-loader.js';
 import {initRouter} from './router.js';
 import {state} from './state.js';
@@ -10,12 +10,21 @@ import {renderScenarios,bindScenarios} from './pages/scenarios.js?v=fire-oversca
 import {renderChallenge,bindChallenge} from './pages/challenge.js?v=numbered-radar-1';
 import {renderBuilder,bindBuilder} from './pages/builder.js?v=scenario-insight-1';
 import {renderResearch,bindResearch} from './pages/research.js?v=compact-research-2';
-import {renderDataset,bindDataset} from './pages/dataset.js?v=data-dictionary-1';
+import {renderDataset,bindDataset} from './pages/dataset.js?v=dictionary-button-1';
 
 const page=document.querySelector('#page');
-const renderers={learn:[renderLearn,bindLearn],explore:[renderExplore,bindExplore],scenarios:[renderScenarios,bindScenarios],challenge:[renderChallenge,bindChallenge],builder:[renderBuilder,bindBuilder],research:[renderResearch,bindResearch],dataset:[renderDataset,bindDataset]};
+const renderers={learn:[renderLearn,bindLearn],explore:[renderExplore,bindExplore],scenarios:[renderScenarios,bindScenarios],challenge:[renderChallenge,bindChallenge],builder:[renderBuilder,bindBuilder],research:[renderResearch,bindResearch],glossary:[renderDataset,bindDataset]};
 
-function nav(){document.querySelector('.nav-links').innerHTML=ROUTES.map(r=>`<a href="#${r.id}" data-route="${r.id}">${r.label}</a>`).join('')}
+function nav(){
+  const links=document.querySelector('.nav-links');
+  links.innerHTML=ROUTES.map(r=>`<a href="#${r.id}" data-route="${r.id}">${r.label}</a>`).join('');
+  links.addEventListener('click',event=>{
+    const link=event.target.closest('[data-route]');
+    if(!link)return;
+    const route=link.dataset.route;
+    if(location.hash===`#${route}`){event.preventDefault();render(route)}
+  });
+}
 function render(route){
   const isSameRoute=state.route===route;
   state.route=route;
