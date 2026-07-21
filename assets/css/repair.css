@@ -115,3 +115,8 @@ body.scenario-flood-background,body.scenario-flood-background #page,body.scenari
 .builder-radar-controls button i{z-index:101;pointer-events:none}
 .builder-radar-controls:has(button:hover) button:not(:hover),.builder-radar-controls:has(button:focus-visible) button:not(:focus-visible){z-index:1;opacity:.28}
 .builder-radar-controls button{transition:opacity .14s,transform .16s,background-color .16s}
+.site-header .brand img{width:240px;height:60px}
+@media(max-width:1050px){.site-header .brand img{width:190px;height:48px}}
+@media(max-width:700px){.site-header .brand img,.learn-route .site-header .brand img{width:165px;height:42px}}
+.site-header,.learn-route .site-header{grid-template-columns:auto minmax(0,1fr)}
+@media(max-width:700px){.site-header,.learn-route .site-header{grid-template-columns:1fr}.site-header nav,.site-header nav.open,.learn-route .site-header nav{grid-column:1}}

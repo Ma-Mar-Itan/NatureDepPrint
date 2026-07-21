@@ -1,3 +1,41 @@
-import {loadJSON} from '../data-loader.js';
-export function renderResearch(){return `<article class="page"><header class="page-head"><div><span class="route-kicker technical-label">Paper-grounded summary</span><h1>The research, without turning findings into forecasts.</h1></div><p>Concise paraphrases separate the source paper’s methods and findings from NatureDepPrint calculations and user-defined scenarios.</p></header><div class="callout"><strong>Reading key</strong><p>Paper finding = reported by the authors at sample level. NatureDepPrint calculation = deterministic transformation of supplied records. User scenario = illustrative settings chosen in this app.</p></div><section class="section"><div id="research-lessons" class="skeleton" role="status" aria-live="polite" aria-busy="true">Loading research…</div></section><section class="split"><div class="card lime"><span class="technical-label">Paper finding</span><h3>Water-related services stand out</h3><p>The paper reports that water-cycle, flood, and storm services are prominent drivers of high-dependence patterns and downside-risk tests at the full-sample level.</p><p><strong>Not supported:</strong> predicting a financial outcome for a selected record.</p></div><div class="card"><span class="technical-label">NatureDepPrint contribution</span><h3>Make the measurement legible</h3><p>The app reveals service-level shapes, tie-aware comparison percentiles, deterministic scenario overlap, and the limits of interpretation.</p></div></section><section class="section card dark"><h2>Read the full source.</h2><p>The complete methodology, empirical analysis, appendices, and citations remain in the supplied paper.</p><a class="button lime" href="./references/Firm-Level Nature Dependence.pdf" download>Download Firm-Level Nature Dependence.pdf</a></section></article>`}
-export async function bindResearch(root){const data=await loadJSON('./data/content/research-lessons.json');const host=root.querySelector('#research-lessons');host.className='lesson-list';host.setAttribute('aria-busy','false');host.innerHTML=data.lessons.map(x=>`<article class="lesson"><div><h3>${x.title}</h3><p>${x.text}</p>${x.page?`<span class="technical-label">Paper p. ${x.page}</span>`:'<span class="technical-label">NatureDepPrint</span>'}</div></article>`).join('')}
+const summaries=[
+  {
+    title:'What the researchers built',
+    copy:'The authors combine ENCORE ecosystem-service ratings with business-segment revenue data to create annual dependence profiles for 31,772 listed firms across 117 countries from 2010 to 2023.',
+    citation:'Garel et al., 2026, Abstract; pp. 8–12'
+  },
+  {
+    title:'What the scores show',
+    copy:'Each firm receives scores across 21 ecosystem-service dimensions. NatureDepOverall summarizes average dependence across relevant services, while NatureDepHigh counts the number of dimensions scoring 4 or above.',
+    citation:'Garel et al., 2026, pp. 10–12'
+  },
+  {
+    title:'What the paper finds',
+    copy:'The paper finds that high dependencies—especially on water-related services—are associated with downside risk and nature-related incidents. It also finds that corporate disclosure and action remain limited, while some investors are beginning to pay attention.',
+    citation:'Garel et al., 2026, pp. 20–30'
+  }
+];
+
+export function renderResearch(){
+  return `<article class="page research-page" aria-labelledby="research-title">
+    <div class="research-layout">
+      <header class="research-intro">
+        <span class="eyebrow">Research foundation</span>
+        <h1 id="research-title">Firm-Level Nature Dependence</h1>
+        <p class="research-authors">Alexandre Garel · Arthur Romec · Zacharias Sautner · Alexander F. Wagner</p>
+        <p>NatureDepPrint is based on this paper, which develops firm-level measures of how business activities depend on ecosystem services.</p>
+        <p class="research-paper-details"><span>Cite the paper</span> Firm-Level Nature Dependence — <em>Review of Finance</em>, forthcoming; ECGI Finance Working Paper No. 1050/2025.</p>
+        <a class="button lime research-download" href="./references/Firm-Level Nature Dependence.pdf" download>Download the full paper</a>
+      </header>
+      <section class="research-summaries" aria-label="Paper summary">
+        ${summaries.map((item,index)=>`<article class="research-card"><span>0${index+1}</span><div><h2>${item.title}</h2><p>${item.copy}</p><small>[${item.citation}]</small></div></article>`).join('')}
+      </section>
+      <aside class="research-limit" aria-labelledby="research-limit-title">
+        <div><span class="technical-label">Interpretation limit</span><h2 id="research-limit-title">What the scores do not measure</h2></div>
+        <div><p>The scores measure dependence, not actual ecosystem condition, disruption probability, company adaptation capacity, or expected financial loss.</p><small>[Garel et al., 2026, pp. 6, 8 and 30–31]</small></div>
+      </aside>
+    </div>
+  </article>`;
+}
+
+export function bindResearch(){}

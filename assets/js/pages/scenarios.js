@@ -100,7 +100,7 @@ function startFireCanvas(page){
     smoke=Array.from({length:Math.max(28,Math.round(width/38))},()=>puff(true));
     for(let index=0;index<70;index++){time+=16;advanceFire()}
   };
-  const resize=()=>{width=innerWidth;height=Math.max(420,innerHeight-110);dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=`${width}px`;canvas.style.height=`${height}px`;ctx.setTransform(dpr,0,0,dpr,0,0);resetFire()};
+  const resize=()=>{const viewportWidth=innerWidth,overscan=Math.max(80,Math.ceil(viewportWidth*.08));width=viewportWidth+overscan*2;height=Math.max(420,innerHeight-110);dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.left=`-${overscan}px`;canvas.style.right='auto';canvas.style.width=`${width}px`;canvas.style.height=`${height}px`;ctx.setTransform(dpr,0,0,dpr,0,0);resetFire()};
   let last=performance.now();
   const frame=now=>{
     if(!canvas.isConnected){removeEventListener('resize',onResize);return}

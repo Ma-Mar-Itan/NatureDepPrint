@@ -1,4 +1,4 @@
-import {ROUTES} from './config.js?v=hide-dataset-nav-1';
+import {ROUTES} from './config.js?v=glossary-nav-1';
 import {loadInitial} from './data-loader.js';
 import {initRouter} from './router.js';
 import {state} from './state.js';
@@ -6,11 +6,11 @@ import {focusPage,announce} from './accessibility.js';
 import {resizeCharts} from './charts.js';
 import {renderLearn,bindLearn} from './pages/learn.js?v=clean-service-cards-3';
 import {renderExplore,bindExplore} from './pages/explore.js?v=polished-profile-1';
-import {renderScenarios,bindScenarios} from './pages/scenarios.js?v=clear-pressure-copy-1';
+import {renderScenarios,bindScenarios} from './pages/scenarios.js?v=fire-overscan-1';
 import {renderChallenge,bindChallenge} from './pages/challenge.js?v=numbered-radar-1';
 import {renderBuilder,bindBuilder} from './pages/builder.js?v=scenario-insight-1';
-import {renderResearch,bindResearch} from './pages/research.js';
-import {renderDataset,bindDataset} from './pages/dataset.js';
+import {renderResearch,bindResearch} from './pages/research.js?v=compact-research-2';
+import {renderDataset,bindDataset} from './pages/dataset.js?v=data-dictionary-1';
 
 const page=document.querySelector('#page');
 const renderers={learn:[renderLearn,bindLearn],explore:[renderExplore,bindExplore],scenarios:[renderScenarios,bindScenarios],challenge:[renderChallenge,bindChallenge],builder:[renderBuilder,bindBuilder],research:[renderResearch,bindResearch],dataset:[renderDataset,bindDataset]};
@@ -38,4 +38,4 @@ function render(route){
 }
 
 async function boot(){nav();try{const data=await loadInitial();state.data=data;state.profile=data.defaults.profile;initRouter(render)}catch(error){console.error(error);page.innerHTML=`<div class="page"><h1>NatureDepPrint could not load its prepared data.</h1><p>${error.message}</p><p>Run <code>make preprocess</code>, then serve the repository over HTTP.</p></div>`}}
-document.querySelector('[data-action="open-glossary"]').addEventListener('click',()=>{location.hash='#dataset';announce('Opening the 25-service glossary')});window.addEventListener('resize',resizeCharts);boot();
+window.addEventListener('resize',resizeCharts);boot();
